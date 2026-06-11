@@ -266,4 +266,12 @@ TypeScript = TokenizableLanguage(
     ]
 )
 
+RiscVAsm = TokenizableLanguage(
+    identifiers = [
+        TokenIdentifier("comment", r"#[^\n]*"),
+        TokenIdentifier("directive", r"\.(?:2byte|4byte|8byte|align|balign|byte|comm|data|dword|endm|equ|equiv|file|global|globl|half|include|insn|macro|option|p2align|section|set|size|space|string|text|type|word|zero)\b"),
+        TokenIdentifier("keyword", r"(add|addi|addiw|addw|and|andi|auipc|beq|bge|bgeu|blt|bltu|bne|bnez|call|csrrc|csrrci|csrrs|csrrsi|csrrw|csrrwi|div|divu|ebreak|ecall|fence|fence\.i|fmadd\.s|fmsub\.s|fnmadd\.s|fnmsub\.s|fsqrt\.s|j|jal|jalr|jr|la|lb|lbu|ld|lh|lhu|li|lui|lw|lwu|mv|mul|mulh|mulhsu|mulhu|mulw|neg|nop|not|or|ori|ret|rem|remu|sb|sc\.w|sd|sfence\.vma|sh|sll|slli|slliw|sllw|slt|slti|sltiu|sltu|sra|srai|sraiw|sraw|srl|srli|srliw|srlw|sub|subw|sw|tail|xor|xori|wfi)\b"),
+        TokenIdentifier("keyword literal", r"(?:x(?:[0-9]|[12][0-9]|3[01])|zero|ra|sp|gp|tp|fp|s0|s1|s(?:[2-9]|1[0-1])|a[0-7]|t[0-6]|f(?:[0-9]|[12][0-9]|3[01]))\b")
+    ]
+)
 # XML
